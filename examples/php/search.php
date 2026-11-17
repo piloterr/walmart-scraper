@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'https://www.walmart.com/search?q=apples',
+    'query' => 'bread',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/walmart/search?' . $params);

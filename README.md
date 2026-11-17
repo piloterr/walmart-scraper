@@ -8,23 +8,29 @@
 
 The **Piloterr Walmart Scraper API** lets you extract public data from Walmart as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Walmart Product API** — Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering.
-- **Walmart Search API** — Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering.
+- **Walmart Product API** — Walmart product by URL or item id.
+- **Walmart Reviews API** — Walmart reviews by item id or URL.
+- **Walmart Search API** — Search Walmart by keyword or search URL.
+- **Walmart Seller API** — Walmart seller by catalog id or URL.
 - **Walmart Suggest API** — Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 2 | Extract full Walmart product page (PDP) data from a /ip/ URL |
-| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 2 | Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering. |
+| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 2 | Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary. |
+| [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 2 | Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. |
+| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 2 | Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. |
+| [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 2 | Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. |
 | [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 2 | Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. |
 
 ## Table of contents
 
 - [How it works](#how-it-works)
 - [Walmart Product API](#walmart-product-api)
+- [Walmart Reviews API](#walmart-reviews-api)
 - [Walmart Search API](#walmart-search-api)
+- [Walmart Seller API](#walmart-seller-api)
 - [Walmart Suggest API](#walmart-suggest-api)
 - [Code examples in other languages](#code-examples-in-other-languages)
 - [Practical use cases](#practical-use-cases)
@@ -50,7 +56,7 @@ pip install requests        # Python
 
 ## Walmart Product API
 
-Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, images, fulfillment, specs, badges, and availability via browser rendering.
+Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary.
 
 `GET | POST https://api.piloterr.com/v2/walmart/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,7 +64,8 @@ Extract full Walmart product page (PDP) data from a /ip/ URL: pricing, ratings, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Walmart product page URL. |
+| `query` | string | ✅ | Walmart product URL or numeric item id. |
+| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed product. |
 
 ### Python example
 
@@ -71,7 +78,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/walmart/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096",
+        "query": "138762768",
     },
     timeout=120,
 )
@@ -85,129 +92,66 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type WalmartProduct = {
-  id?: string;
-  pac?: unknown;
   upc?: string;
-  esrb?: unknown;
-  idml?: {
-    videos?: unknown;
-    warranty?: unknown;
-    drug_guide?: unknown;
-    esrb_rating?: unknown;
-    ingredients?: {
-      ingredients?: Record<string, unknown>;
-      active_ingredients?: unknown;
-      inactive_ingredients?: unknown;
-      active_ingredient_name?: unknown;
-    };
-    mpaa_rating?: unknown;
-    size_charts?: unknown;
-    infographics?: unknown;
-    social_media?: unknown;
-    ar_experience?: {
-      name?: string;
-      values?: string[];
-    }[];
-    gen_ai_details?: {
-      gen_ai_concise_summary?: unknown;
-      gen_ai_description_bullet?: unknown;
-    };
-    specifications?: {
-      name?: string;
-      value?: string;
-    }[];
-    choking_hazards?: unknown;
-    enriched360_spin?: unknown;
-    long_description?: string;
-    short_description?: string;
-    product_highlights?: {
-      name?: string;
-      value?: string;
-      icon_url?: unknown;
-    }[];
-    has_marketing_description?: boolean;
-    interactive_product_video?: unknown;
-    interactive_product_assets?: unknown;
-    product360_image_container?: unknown;
-  };
-  name?: string;
-  type?: string;
   brand?: string;
-  model?: unknown;
-  badges?: {
-    tags?: unknown[];
-    flags?: {
-      id?: string;
-      key?: string;
-      rank?: number;
-      text?: string;
-      type?: string;
-      query?: string;
-      style_id?: string;
-      __typename?: string;
-    }[];
-    groups?: {
-      name?: string;
-      members?: Record<string, unknown>[];
-      __typename?: string;
-    }[];
-    labels?: unknown;
-    groups_v2?: {
-      pos?: string;
-      flow?: string;
-      name?: string;
-      members?: Record<string, unknown>[];
-    }[];
-  };
-  ebooks?: unknown;
-  gender?: unknown;
-  pet_rx?: {
-    eligible?: boolean;
-    single_dispense?: unknown;
-  };
-  vision?: {
-    age_group?: unknown;
-    vision_center_approved?: boolean;
-  };
-  is_byod?: boolean;
-  rewards?: unknown;
-  rh_path?: string;
-  category?: {
-    path?: {
-      url?: string;
-      name?: string;
-    }[];
-    category_path_id?: string;
-  };
-  class_id?: string;
+  title?: string;
+  images?: string[];
+  offers?: {
+    price?: number;
+    seller_id?: string;
+    catalog_seller_id?: number;
+    seller_display_name?: string;
+  }[];
+  rating?: number;
+  reviews?: number;
+  in_stock?: boolean;
   location?: {
     city?: string;
-    intent?: string;
-    store_ids?: string[];
-    address_id?: unknown;
+    store_id?: string;
     postal_code?: string;
-    pickup_location?: {
-      store_id?: string;
-      access_type?: unknown;
-      access_point_id?: unknown;
-    };
-    mp_pickup_location?: unknown;
-    state_or_province_code?: string;
+    province_code?: string;
   };
   offer_id?: string;
-  redirect?: {
-    replaced_by_item_id?: string;
-    replaced_by_product_id?: string;
-    replaced_by_product_url_text?: string;
+  price_map?: {
+    price?: number;
+    currency?: string;
+    unit_price?: number;
   };
-  show_atc?: boolean;
-  variants?: unknown[];
-  brand_url?: string;
+  seller_id?: string;
+  categories?: {
+    url?: string;
+    name?: string;
+  }[];
+  offer_type?: string;
+  product_id?: string;
+  us_item_id?: string;
+  ingredients?: string;
+  seller_name?: string;
+  manufacturer?: string;
+  max_quantity?: number;
+  min_quantity?: number;
+  product_type?: string;
+  pickup_option?: {
+    location?: string;
+    available?: boolean;
+    pickup_time?: string;
+  };
+  return_policy?: {
+    text?: string;
+    returnable?: boolean;
+    window_days?: number;
+    free_returns?: boolean;
+  };
+  delivery_option?: {
+    location?: string;
+    available?: boolean;
+    delivery_time?: string;
+  };
   [key: string]: unknown;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096",
+  "query": "138762768",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/walmart/product?${params}`, {
@@ -228,7 +172,7 @@ POST https://api.piloterr.com/v2/walmart/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096"}
+{"query": "138762768"}
 ```
 </details>
 
@@ -238,162 +182,72 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "40KH71FS6S1U",
-  "pac": null,
-  "upc": "888289403510",
-  "esrb": null,
-  "idml": {
-    "videos": null,
-    "warranty": null,
-    "drug_guide": null,
-    "esrb_rating": null,
-    "ingredients": {
-      "ingredients": {
-        "name": "Ingredients",
-        "value": "Fresh Produce"
-      },
-      "active_ingredients": null,
-      "inactive_ingredients": null,
-      "active_ingredient_name": null
-    },
-    "mpaa_rating": null,
-    "size_charts": null,
-    "infographics": null,
-    "social_media": null,
-    "ar_experience": [
-      {
-        "name": "Augmented Reality Experiences",
-        "values": [
-          "{\"ar_eligible\":\"true\",\"ar_enabled\":\"false\",\"ar_experiencetype_info\":{\"version\":\"2.0\",\"platforms\":{}},\"requestId\":\"6d13d9ca-be65-4b30-aaf6…"
-        ]
-      }
-    ],
-    "gen_ai_details": {
-      "gen_ai_concise_summary": null,
-      "gen_ai_description_bullet": null
-    },
-    "specifications": [
-      {
-        "name": "Plant variety",
-        "value": "Rockit"
-      },
-      {
-        "name": "Average sold by weight",
-        "value": "3 Pounds"
-      }
-    ],
-    "choking_hazards": null,
-    "enriched360_spin": null,
-    "long_description": "<ul>  <li>Sweet, crisp and juicy with every bite</li>  <li>Conveniently sized for on-the-go snacking</li>  <li>Perfect as a healthy treat…",
-    "short_description": "Experience the perfect combination of sweetness and crispness with our Fresh Rockit Miniature Apples. Naturally grown to be miniature, th…",
-    "product_highlights": [
-      {
-        "name": "Plant variety",
-        "value": "Rockit",
-        "icon_url": null
-      },
-      {
-        "name": "Average sold by weight",
-        "value": "3 Pounds",
-        "icon_url": null
-      }
-    ],
-    "has_marketing_description": false,
-    "interactive_product_video": null,
-    "interactive_product_assets": null,
-    "product360_image_container": null
-  },
-  "name": "Fresh Rockit, Crisp Sweet Miniature Apples, 3lb Tub",
-  "type": "Apples",
-  "brand": "Rock It",
-  "model": null,
-  "badges": {
-    "tags": [],
-    "flags": [
-      {
-        "id": "L1200",
-        "key": "CUSTOMER_PICK",
-        "rank": 1,
-        "text": "Overall pick",
-        "type": "LABEL",
-        "query": "mini apples",
-        "style_id": "PRIMARY_BLUE_BOLD",
-        "__typename": "BaseBadge"
-      }
-    ],
-    "groups": [
-      {
-        "name": "benefits",
-        "members": [
-          {}
-        ],
-        "__typename": "UnifiedBadgeGroup"
-      }
-    ],
-    "labels": null,
-    "groups_v2": [
-      {
-        "pos": "ItemPageBadgeModule2",
-        "flow": "HORIZONTAL",
-        "name": "flags",
-        "members": [
-          {}
-        ]
-      }
-    ]
-  },
-  "ebooks": null,
-  "gender": null,
-  "pet_rx": {
-    "eligible": false,
-    "single_dispense": null
-  },
-  "vision": {
-    "age_group": null,
-    "vision_center_approved": false
-  },
-  "is_byod": false,
-  "rewards": null,
-  "rh_path": "40000:46000:46001:46104:46231",
-  "category": {
-    "path": [
-      {
-        "url": "/cp/food/976759",
-        "name": "Food"
-      },
-      {
-        "url": "/cp/fresh-produce/976793",
-        "name": "Fresh Produce"
-      }
-    ],
-    "category_path_id": "0:976759:976793:9756351:7796396"
-  },
-  "class_id": "1",
+  "upc": "633148100556",
+  "brand": "Tajín",
+  "title": "Tajin Clasico Seasoning, 14oz",
+  "images": [
+    "https://i5.walmartimages.com/seo/Tajin-Clasic-Seasoning-14oz_43068286-8eb0-473a-85f6-cfb0abb49ed4.d1a27b02dd8ba9152fc9996ff7ba47b8.jpeg",
+    "https://i5.walmartimages.com/asr/13ebc469-9f41-48bf-a3a0-72eaa58e87c5.0fd396dfda5de41c6558ebe567d1867e.jpeg"
+  ],
+  "offers": [
+    {
+      "price": 6.97,
+      "seller_id": "F55CDC31AB754BB68FE0B39041159D63",
+      "catalog_seller_id": 0,
+      "seller_display_name": "Walmart.com"
+    }
+  ],
+  "rating": 4.8,
+  "reviews": 349,
+  "in_stock": true,
   "location": {
     "city": "Sacramento",
-    "intent": "SHIPPING",
-    "store_ids": [
-      "3081"
-    ],
-    "address_id": null,
+    "store_id": "3081",
     "postal_code": "95829",
-    "pickup_location": {
-      "store_id": "3081",
-      "access_type": null,
-      "access_point_id": null
+    "province_code": "CA"
+  },
+  "offer_id": "1411C88C3ED647149334D64A014ACA93",
+  "price_map": {
+    "price": 6.97,
+    "currency": "USD",
+    "unit_price": 0.498
+  },
+  "seller_id": "F55CDC31AB754BB68FE0B39041159D63",
+  "categories": [
+    {
+      "url": "https://www.walmart.com/cp/food/976759",
+      "name": "Food"
     },
-    "mp_pickup_location": null,
-    "state_or_province_code": "CA"
+    {
+      "url": "https://www.walmart.com/cp/pantry/976794",
+      "name": "Pantry"
+    }
+  ],
+  "offer_type": "STORE_ONLY",
+  "product_id": "62WJXF0JF5Z9",
+  "us_item_id": "138762768",
+  "ingredients": "chili peppers, sea salt, citric acid, contains 0.5% or less of dehydrated lime juice, silicon dioxide (to prevent caking)",
+  "seller_name": "example",
+  "manufacturer": "Tajín",
+  "max_quantity": 12,
+  "min_quantity": 1,
+  "product_type": "Mixed Spices & Seasonings",
+  "pickup_option": {
+    "location": "Sacramento Supercenter",
+    "available": true,
+    "pickup_time": "2026-11-15T09:00:00.000-08:00"
   },
-  "offer_id": "AC8C51F0396B4072B53EDABAA1DF222B",
-  "redirect": {
-    "replaced_by_item_id": "",
-    "replaced_by_product_id": "",
-    "replaced_by_product_url_text": ""
+  "return_policy": {
+    "text": "Free 90-day returns",
+    "returnable": true,
+    "window_days": 90,
+    "free_returns": true
   },
-  "show_atc": true,
-  "variants": [],
-  "brand_url": "/search?q=Rock+It&facet=brand:Rock+It"
+  "delivery_option": {
+    "location": "Sacramento, 95829",
+    "available": true,
+    "delivery_time": "2026-11-15T16:00:00.000Z"
+  }
 }
 ```
 
@@ -401,35 +255,300 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `pac` | object |  |
 | `upc` | string |  |
-| `esrb` | object |  |
-| `idml` | object |  |
-| `idml.videos` | object |  |
-| `idml.warranty` | object |  |
-| `idml.drug_guide` | object |  |
-| `idml.esrb_rating` | object |  |
-| `idml.ingredients` | object |  |
-| `idml.mpaa_rating` | object |  |
-| `idml.size_charts` | object |  |
-| `idml.infographics` | object |  |
-| `idml.social_media` | object |  |
-| `idml.ar_experience[]` | object[] |  |
-| `idml.gen_ai_details` | object |  |
-| `idml.specifications[]` | object[] |  |
-| `idml.choking_hazards` | object |  |
-| `idml.enriched360_spin` | object |  |
-| `idml.long_description` | string |  |
-| `idml.short_description` | string |  |
-| `idml.product_highlights[]` | object[] |  |
-| `idml.has_marketing_description` | boolean |  |
-| `idml.interactive_product_video` | object |  |
-| `idml.interactive_product_assets` | object |  |
+| `brand` | string |  |
+| `title` | string |  |
+| `images` | string[] |  |
+| `offers[]` | object[] |  |
+| `offers[].price` | number |  |
+| `offers[].seller_id` | string |  |
+| `offers[].catalog_seller_id` | integer |  |
+| `offers[].seller_display_name` | string |  |
+| `rating` | number |  |
+| `reviews` | integer |  |
+| `in_stock` | boolean |  |
+| `location` | object |  |
+| `location.city` | string |  |
+| `location.store_id` | string |  |
+| `location.postal_code` | string |  |
+| `location.province_code` | string |  |
+| `offer_id` | string |  |
+| `price_map` | object |  |
+| `price_map.price` | number |  |
+| `price_map.currency` | string |  |
+| `price_map.unit_price` | number |  |
+| `seller_id` | string |  |
+| `categories[]` | object[] |  |
+| `categories[].url` | string |  |
+
+## Walmart Reviews API
+
+Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews.
+
+`GET | POST https://api.piloterr.com/v2/walmart/reviews` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+
+### Request parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `query` | string | ✅ | Item id, product URL, or reviews URL. |
+| `page` | number | — | Page number, starting at 1. |
+| `sort` | string | — | Review sort. |
+| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed reviews. |
+
+### Python example
+
+```python
+import json
+import os
+import requests
+
+response = requests.get(
+    "https://api.piloterr.com/v2/walmart/reviews",
+    headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
+    params={
+        "query": "138762768",
+    },
+    timeout=120,
+)
+response.raise_for_status()
+data = response.json()
+
+print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
+```
+
+### TypeScript example
+
+```typescript
+type WalmartReviews = {
+  product?: {
+    url?: string;
+    name?: string;
+    categories?: {
+      url?: string;
+      name?: string;
+    }[];
+  };
+  ratings?: {
+    count?: number;
+    stars?: number;
+  }[];
+  reviews?: {
+    text?: string;
+    rating?: number;
+    position?: number;
+    seller_name?: string;
+    customer_type?: string[];
+    user_nickname?: string;
+    negative_feedback?: number;
+    positive_feedback?: number;
+    review_submission_time?: string;
+  }[];
+  pagination?: {
+    next?: string;
+    page?: number;
+    per_page?: number;
+    total_pages?: number;
+    total_results?: number;
+  };
+  total_count?: number;
+  top_mentions?: {
+    name?: string;
+    count?: number;
+  }[];
+  top_negative?: {
+    text?: string;
+    title?: string;
+    rating?: number;
+    seller_name?: string;
+    customer_type?: string[];
+    user_nickname?: string;
+    negative_feedback?: number;
+    positive_feedback?: number;
+    review_submission_time?: string;
+  };
+  top_positive?: {
+    text?: string;
+    rating?: number;
+    seller_name?: string;
+    customer_type?: string[];
+    user_nickname?: string;
+    negative_feedback?: number;
+    positive_feedback?: number;
+    review_submission_time?: string;
+  };
+  overall_rating?: number;
+  reviews_with_text?: number;
+  recommended_percentage?: number;
+};
+
+const params = new URLSearchParams({
+  "query": "138762768",
+});
+
+const response = await fetch(`https://api.piloterr.com/v2/walmart/reviews?${params}`, {
+  headers: { "x-api-key": process.env.PILOTERR_API_KEY! },
+});
+if (!response.ok) throw new Error(`Piloterr error ${response.status}: ${await response.text()}`);
+
+const data = (await response.json()) as WalmartReviews;
+
+console.log(JSON.stringify(data, null, 2).slice(0, 2000));
+```
+
+<details>
+<summary><b>POST variant</b></summary>
+
+```http
+POST https://api.piloterr.com/v2/walmart/reviews
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+
+{"query": "138762768"}
+```
+</details>
+
+### Output example
+
+Example response from the API reference, abridged — real values depend on the page you scrape.
+
+```json
+{
+  "product": {
+    "url": "https://www.walmart.com/ip/Tajin-Clasic-Seasoning-14oz/138762768",
+    "name": "Tajin Clasico Seasoning, 14oz",
+    "categories": [
+      {
+        "url": "https://www.walmart.com/cp/food/976759",
+        "name": "Food"
+      },
+      {
+        "url": "https://www.walmart.com/cp/pantry/976794",
+        "name": "Pantry"
+      }
+    ]
+  },
+  "ratings": [
+    {
+      "count": 11,
+      "stars": 1
+    },
+    {
+      "count": 3,
+      "stars": 2
+    }
+  ],
+  "reviews": [
+    {
+      "text": "We ordered 5, but only delivered 4.",
+      "rating": 5,
+      "position": 1,
+      "seller_name": "example",
+      "customer_type": [
+        "VerifiedPurchaser"
+      ],
+      "user_nickname": "Jia",
+      "negative_feedback": 0,
+      "positive_feedback": 0,
+      "review_submission_time": "9/27/2025"
+    },
+    {
+      "text": "delivery was accurate! and packaged nicely!",
+      "title": "😷😷😷☺️☺️☺️😁😁😁...thank you!",
+      "rating": 5,
+      "position": 2,
+      "seller_name": "example",
+      "customer_type": [
+        "VerifiedPurchaser"
+      ],
+      "user_nickname": "Oneitha",
+      "negative_feedback": 0,
+      "positive_feedback": 0,
+      "review_submission_time": "12/13/2023"
+    }
+  ],
+  "pagination": {
+    "next": "https://www.walmart.com/reviews/product/138762768?sort=relevancy&page=2",
+    "page": 1,
+    "per_page": 10,
+    "total_pages": 3,
+    "total_results": 22
+  },
+  "total_count": 349,
+  "top_mentions": [
+    {
+      "name": "For Fruit",
+      "count": 3
+    },
+    {
+      "name": "Flavor",
+      "count": 1
+    }
+  ],
+  "top_negative": {
+    "text": "I did not receive this item.",
+    "title": "Missing item.",
+    "rating": 1,
+    "seller_name": "example",
+    "customer_type": [
+      "VerifiedPurchaser"
+    ],
+    "user_nickname": "iris",
+    "negative_feedback": 0,
+    "positive_feedback": 0,
+    "review_submission_time": "2/28/2026"
+  },
+  "top_positive": {
+    "text": "We ordered 5, but only delivered 4.",
+    "rating": 5,
+    "seller_name": "example",
+    "customer_type": [
+      "VerifiedPurchaser"
+    ],
+    "user_nickname": "Jia",
+    "negative_feedback": 0,
+    "positive_feedback": 0,
+    "review_submission_time": "9/27/2025"
+  },
+  "overall_rating": 4.8,
+  "reviews_with_text": 22,
+  "recommended_percentage": 75
+}
+```
+
+### Response fields
+
+| Field | Type | Description |
+|---|---|---|
+| `product` | object |  |
+| `product.url` | string |  |
+| `product.name` | string |  |
+| `product.categories[]` | object[] |  |
+| `ratings[]` | object[] |  |
+| `ratings[].count` | integer |  |
+| `ratings[].stars` | integer |  |
+| `reviews[]` | object[] |  |
+| `reviews[].text` | string |  |
+| `reviews[].rating` | integer |  |
+| `reviews[].position` | integer |  |
+| `reviews[].seller_name` | string |  |
+| `reviews[].customer_type` | string[] |  |
+| `reviews[].user_nickname` | string |  |
+| `reviews[].negative_feedback` | integer |  |
+| `reviews[].positive_feedback` | integer |  |
+| `reviews[].review_submission_time` | string |  |
+| `pagination` | object |  |
+| `pagination.next` | string |  |
+| `pagination.page` | integer |  |
+| `pagination.per_page` | integer |  |
+| `pagination.total_pages` | integer |  |
+| `pagination.total_results` | integer |  |
+| `total_count` | integer |  |
+| `top_mentions[]` | object[] |  |
 
 ## Walmart Search API
 
-Scrape Walmart.com search result pages from a full URL and retrieve product cards with pricing, ratings, availability, and pagination via browser rendering.
+Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination.
 
 `GET | POST https://api.piloterr.com/v2/walmart/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -437,7 +556,9 @@ Scrape Walmart.com search result pages from a full URL and retrieve product card
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Walmart search results URL. |
+| `query` | string | ✅ | Keyword or a Walmart search URL. |
+| `page` | number | — | Page number, starting at 1. |
+| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed cards. |
 
 ### Python example
 
@@ -450,7 +571,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/walmart/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.walmart.com/search?q=apples",
+        "query": "bread",
     },
     timeout=120,
 )
@@ -464,40 +585,56 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type WalmartSearch = {
+  query?: string;
   results?: {
-    id?: string;
-    url?: string;
-    name?: string;
-    type?: string;
-    brand?: unknown;
-    image?: string;
-    price?: number;
-    price_info?: {
-      unit_price?: string;
-      line_price_display?: string;
-    };
+    title?: string;
+    rating?: number;
+    reviews?: number;
+    low_stock?: boolean;
+    seller_id?: string;
+    sponsored?: boolean;
+    thumbnail?: string;
+    product_id?: string;
     us_item_id?: string;
+    description?: string;
     seller_name?: string;
-    canonical_url?: string;
-    average_rating?: number;
-    fulfillment_type?: string;
-    is_sponsored_flag?: boolean;
-    number_of_reviews?: number;
-    availability_status_v2?: {
-      value?: string;
-      display?: string;
+    out_of_stock?: boolean;
+    product_type?: string;
+    free_shipping?: boolean;
+    primary_offer?: {
+      currency?: string;
+      offer_id?: string;
+      offer_price?: number;
     };
+    snap_eligible?: boolean;
+    price_per_unit?: {
+      unit?: string;
+      amount?: string;
+    };
+    product_page_url?: string;
+    two_day_shipping?: boolean;
+    additional_sellers?: number;
+    availability_status?: string;
+    multiple_options_available?: boolean;
+    free_shipping_with_walmart_plus?: boolean;
   }[];
+  location?: {
+    city?: string;
+    store_id?: string;
+    postal_code?: string;
+    province_code?: string;
+  };
   pagination?: {
-    next?: boolean;
+    next?: string;
     page?: number;
-    total?: number;
-    max_page?: number;
+    per_page?: number;
+    total_pages?: number;
+    total_results?: number;
   };
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.walmart.com/search?q=apples",
+  "query": "bread",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/walmart/search?${params}`, {
@@ -518,7 +655,7 @@ POST https://api.piloterr.com/v2/walmart/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.walmart.com/search?q=apples"}
+{"query": "bread"}
 ```
 </details>
 
@@ -528,61 +665,84 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
+  "query": "bread",
   "results": [
     {
-      "id": "40KH71FS6S1U",
-      "url": "https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096?classType=REGULAR",
-      "name": "Fresh Rockit, Crisp Sweet Miniature Apples, 3lb Tub",
-      "type": "REGULAR",
-      "brand": null,
-      "image": "https://i5.walmartimages.com/seo/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub_de6d6d44-507a-43e4-9bd9-d86286473870.4d6dbcb5c20088585…",
-      "price": 8.97,
-      "price_info": {
-        "unit_price": "$2.99/lb",
-        "line_price_display": "$8.97"
-      },
-      "us_item_id": "309762096",
+      "title": "Artesano Original Bread, 20 oz",
+      "rating": 4.6,
+      "reviews": 6794,
+      "low_stock": false,
+      "seller_id": "F55CDC31AB754BB68FE0B39041159D63",
+      "sponsored": true,
+      "thumbnail": "https://i5.walmartimages.com/seo/Artesano-Original-Bread-20-oz_01388876-640a-4344-8563-53546da54f9a.71b053a91e953e5c41060f674f8decc4.jpeg…",
+      "product_id": "2QPNQB69IOK6",
+      "us_item_id": "19883461746",
+      "description": "",
       "seller_name": "example",
-      "canonical_url": "/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096?classType=REGULAR",
-      "average_rating": 4.4,
-      "fulfillment_type": "STORE",
-      "is_sponsored_flag": true,
-      "number_of_reviews": 2034,
-      "availability_status_v2": {
-        "value": "IN_STOCK",
-        "display": "In stock"
-      }
+      "out_of_stock": false,
+      "product_type": "Breads & Buns",
+      "free_shipping": false,
+      "primary_offer": {
+        "currency": "USD",
+        "offer_id": "5CF8B0E4C3F1392485141A67B961BA75",
+        "offer_price": 3.86
+      },
+      "snap_eligible": true,
+      "price_per_unit": {
+        "unit": "each",
+        "amount": "19.3 ¢/oz"
+      },
+      "product_page_url": "https://www.walmart.com/ip/Artesano-Original-Bread-20-oz/19883461746?classType=REGULAR&athbdg=L1600",
+      "two_day_shipping": false,
+      "additional_sellers": 1,
+      "availability_status": "In stock",
+      "multiple_options_available": false,
+      "free_shipping_with_walmart_plus": false
     },
     {
-      "id": "2GZTW48YO9IV",
-      "url": "https://www.walmart.com/ip/Fresh-Envy-Apples-3-lb-Bag/978115165?classType=REGULAR",
-      "name": "Fresh Envy™ Apples, 3 lb Bag",
-      "type": "REGULAR",
-      "brand": null,
-      "image": "https://i5.walmartimages.com/seo/Fresh-Envy-Apples-3-lb-Bag_d988dbde-f74a-4fde-a66f-b96569f9133b.87d9427485c1e5d8b3feaf0c0fde5834.jpeg?od…",
-      "price": 5.37,
-      "price_info": {
-        "unit_price": "$1.79/lb",
-        "line_price_display": "$5.37"
-      },
-      "us_item_id": "978115165",
+      "title": "New York Bakery Real Garlic Texas Toast, 8 Count, Frozen Bread",
+      "rating": 4.7,
+      "reviews": 15158,
+      "low_stock": false,
+      "seller_id": "F55CDC31AB754BB68FE0B39041159D63",
+      "sponsored": true,
+      "thumbnail": "https://i5.walmartimages.com/seo/New-York-Bakery-Real-Garlic-Texas-Toast-11-25-oz-8-Count-Frozen_3ab0e4a0-6747-4e1e-83e8-0cc9fc5bd16b.26a…",
+      "product_id": "1RDU7FV5UP2S",
+      "us_item_id": "10805037",
+      "description": "",
       "seller_name": "example",
-      "canonical_url": "/ip/Fresh-Envy-Apples-3-lb-Bag/978115165?classType=REGULAR",
-      "average_rating": 4.2,
-      "fulfillment_type": "STORE",
-      "is_sponsored_flag": true,
-      "number_of_reviews": 1172,
-      "availability_status_v2": {
-        "value": "IN_STOCK",
-        "display": "In stock"
-      }
+      "out_of_stock": false,
+      "product_type": "Breads & Buns",
+      "free_shipping": false,
+      "primary_offer": {
+        "currency": "USD",
+        "offer_id": "7DD61A7A27F244BC97B965C9AE6AB629",
+        "offer_price": 3.12
+      },
+      "snap_eligible": true,
+      "price_per_unit": {
+        "unit": "each",
+        "amount": "27.6 ¢/oz"
+      },
+      "product_page_url": "https://www.walmart.com/ip/New-York-Bakery-Real-Garlic-Texas-Toast-11-25-oz-8-Count-Frozen/10805037?classType=REGULAR&athbdg=L1600",
+      "two_day_shipping": false,
+      "availability_status": "In stock",
+      "multiple_options_available": false,
+      "free_shipping_with_walmart_plus": false
     }
   ],
+  "location": {
+    "city": "Sacramento",
+    "store_id": "3081",
+    "postal_code": "95829",
+    "province_code": "CA"
+  },
   "pagination": {
-    "next": true,
+    "next": "https://www.walmart.com/search?q=bread&page=2",
     "page": 1,
-    "total": 92,
-    "max_page": 5
+    "per_page": 48,
+    "total_pages": 12,
+    "total_results": 2219
   }
 }
 ```
@@ -591,28 +751,263 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
+| `query` | string |  |
 | `results[]` | object[] |  |
-| `results[].id` | string |  |
-| `results[].url` | string |  |
-| `results[].name` | string |  |
-| `results[].type` | string |  |
-| `results[].brand` | object |  |
-| `results[].image` | string |  |
-| `results[].price` | number |  |
-| `results[].price_info` | object |  |
+| `results[].title` | string |  |
+| `results[].rating` | number |  |
+| `results[].reviews` | integer |  |
+| `results[].low_stock` | boolean |  |
+| `results[].seller_id` | string |  |
+| `results[].sponsored` | boolean |  |
+| `results[].thumbnail` | string |  |
+| `results[].product_id` | string |  |
 | `results[].us_item_id` | string |  |
+| `results[].description` | string |  |
 | `results[].seller_name` | string |  |
-| `results[].canonical_url` | string |  |
-| `results[].average_rating` | number |  |
-| `results[].fulfillment_type` | string |  |
-| `results[].is_sponsored_flag` | boolean |  |
-| `results[].number_of_reviews` | integer |  |
-| `results[].availability_status_v2` | object |  |
-| `pagination` | object |  |
-| `pagination.next` | boolean |  |
-| `pagination.page` | integer |  |
-| `pagination.total` | integer |  |
-| `pagination.max_page` | integer |  |
+| `results[].out_of_stock` | boolean |  |
+| `results[].product_type` | string |  |
+| `results[].free_shipping` | boolean |  |
+| `results[].primary_offer` | object |  |
+| `results[].snap_eligible` | boolean |  |
+| `results[].price_per_unit` | object |  |
+| `results[].product_page_url` | string |  |
+| `results[].two_day_shipping` | boolean |  |
+| `results[].additional_sellers` | integer |  |
+| `results[].availability_status` | string |  |
+| `results[].multiple_options_available` | boolean |  |
+| `results[].free_shipping_with_walmart_plus` | boolean |  |
+
+## Walmart Seller API
+
+Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products.
+
+`GET | POST https://api.piloterr.com/v2/walmart/seller` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+
+### Request parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `query` | string | ✅ | Catalog seller id or seller URL. |
+| `page` | number | — | Page number, starting at 1. |
+| `sort` | string | — | Product sort. |
+| `facet` | string | — | Attribute filter. Separate pairs with \|\|. |
+| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed seller. |
+
+### Python example
+
+```python
+import json
+import os
+import requests
+
+response = requests.get(
+    "https://api.piloterr.com/v2/walmart/seller",
+    headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
+    params={
+        "query": "11271",
+    },
+    timeout=120,
+)
+response.raise_for_status()
+data = response.json()
+
+print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
+```
+
+### TypeScript example
+
+```typescript
+type WalmartSeller = {
+  seller?: {
+    link?: string;
+    logo?: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    banner?: string;
+    rating?: number;
+    status?: string;
+    address?: string;
+    reviews?: number;
+    seller_id?: string;
+    pro_seller?: boolean;
+    description?: string;
+    seller_type?: string;
+    catalog_seller_id?: number;
+    reviews_with_text?: number;
+  };
+  results?: {
+    title?: string;
+    rating?: number;
+    reviews?: number;
+    low_stock?: boolean;
+    seller_id?: string;
+    sponsored?: boolean;
+    thumbnail?: string;
+    product_id?: string;
+    us_item_id?: string;
+    description?: string;
+    seller_name?: string;
+    out_of_stock?: boolean;
+    product_type?: string;
+    free_shipping?: boolean;
+    primary_offer?: {
+      offer_id?: string;
+      min_price?: number;
+      was_price?: number;
+      offer_price?: number;
+    };
+    snap_eligible?: boolean;
+    product_page_url?: string;
+    two_day_shipping?: boolean;
+    catalog_seller_id?: number;
+    additional_sellers?: number;
+    availability_status?: string;
+    multiple_options_available?: boolean;
+    free_shipping_with_walmart_plus?: boolean;
+  }[];
+  location?: {
+    city?: string;
+    store_id?: string;
+    postal_code?: string;
+    province_code?: string;
+  };
+  pagination?: {
+    next?: string;
+    page?: number;
+    per_page?: number;
+    total_pages?: number;
+    total_results?: number;
+  };
+};
+
+const params = new URLSearchParams({
+  "query": "11271",
+});
+
+const response = await fetch(`https://api.piloterr.com/v2/walmart/seller?${params}`, {
+  headers: { "x-api-key": process.env.PILOTERR_API_KEY! },
+});
+if (!response.ok) throw new Error(`Piloterr error ${response.status}: ${await response.text()}`);
+
+const data = (await response.json()) as WalmartSeller;
+
+console.log(JSON.stringify(data, null, 2).slice(0, 2000));
+```
+
+<details>
+<summary><b>POST variant</b></summary>
+
+```http
+POST https://api.piloterr.com/v2/walmart/seller
+x-api-key: YOUR_API_KEY
+Content-Type: application/json
+
+{"query": "11271"}
+```
+</details>
+
+### Output example
+
+Example response from the API reference, abridged — real values depend on the page you scrape.
+
+```json
+{
+  "seller": {
+    "link": "example",
+    "logo": "example",
+    "name": "example",
+    "email": "example",
+    "phone": "example",
+    "banner": "example",
+    "rating": 0,
+    "status": "example",
+    "address": "example",
+    "reviews": 0,
+    "seller_id": "example",
+    "pro_seller": false,
+    "description": "example",
+    "seller_type": "example",
+    "catalog_seller_id": 0,
+    "reviews_with_text": 0
+  },
+  "results": [
+    {
+      "title": "UGG GRADE SCHOOL Tasman II GS \"Chestnut\" 1019066K CHE 1019066K CHE from Stadium Goods",
+      "rating": 4.4,
+      "reviews": 5,
+      "low_stock": false,
+      "seller_id": "2FF206E13EDA4FC48EDDA0AA401D6857",
+      "sponsored": false,
+      "thumbnail": "https://i5.walmartimages.com/seo/UGG-GRADE-SCHOOL-Tasman-II-GS-Chestnut-1019066K-CHE-1019066K-CHE-from-Stadium-Goods_af3fc477-6ba0-4b8d-8…",
+      "product_id": "518O2ZW1LH42",
+      "us_item_id": "19702708682",
+      "description": "K Tasman II \"Antilope\" 1019066 K ALP Manufacturer SKU: 1019066 K ALP Colorway: Antilope Every product we sell is verified by our expert t…",
+      "seller_name": "example",
+      "out_of_stock": false,
+      "product_type": "Casual & Dress Shoes",
+      "free_shipping": true,
+      "primary_offer": {
+        "offer_id": "C26EFB130D5536058670C71C6C373B91",
+        "min_price": 73.96,
+        "was_price": 85.91,
+        "offer_price": 73.96
+      },
+      "snap_eligible": false,
+      "product_page_url": "https://www.walmart.com/ip/UGG-GRADE-SCHOOL-Tasman-II-GS-Chestnut-1019066K-CHE-1019066K-CHE-from-Stadium-Goods/19702708682?classType=VARI…",
+      "two_day_shipping": false,
+      "catalog_seller_id": 11271,
+      "additional_sellers": 35,
+      "availability_status": "In stock",
+      "multiple_options_available": true,
+      "free_shipping_with_walmart_plus": false
+    }
+  ],
+  "location": {
+    "city": "Sacramento",
+    "store_id": "3081",
+    "postal_code": "95829",
+    "province_code": "CA"
+  },
+  "pagination": {
+    "next": "https://www.walmart.com/seller/11271/cp/shopall?sort=best_match&page=2",
+    "page": 1,
+    "per_page": 40,
+    "total_pages": 25,
+    "total_results": 31719
+  }
+}
+```
+
+### Response fields
+
+| Field | Type | Description |
+|---|---|---|
+| `seller` | object |  |
+| `seller.link` | string |  |
+| `seller.logo` | string |  |
+| `seller.name` | string |  |
+| `seller.email` | string |  |
+| `seller.phone` | string |  |
+| `seller.banner` | string |  |
+| `seller.rating` | number |  |
+| `seller.status` | string |  |
+| `seller.address` | string |  |
+| `seller.reviews` | integer |  |
+| `seller.seller_id` | string |  |
+| `seller.pro_seller` | boolean |  |
+| `seller.description` | string |  |
+| `seller.seller_type` | string |  |
+| `seller.catalog_seller_id` | integer |  |
+| `seller.reviews_with_text` | integer |  |
+| `results[]` | object[] |  |
+| `results[].title` | string |  |
+| `results[].rating` | number |  |
+| `results[].reviews` | integer |  |
+| `results[].low_stock` | boolean |  |
+| `results[].seller_id` | string |  |
+| `results[].sponsored` | boolean |  |
+| `results[].thumbnail` | string |  |
 
 ## Walmart Suggest API
 
@@ -727,15 +1122,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads your key from the `PILOTERR_API_KEY` environment variable.
 
-| Language | Product | Search | Suggest |
-|---|---|---|---|
-| cURL (Bash) | [`product`](examples/curl/product.sh) | [`search`](examples/curl/search.sh) | [`suggest`](examples/curl/suggest.sh) |
-| PHP | [`product`](examples/php/product.php) | [`search`](examples/php/search.php) | [`suggest`](examples/php/suggest.php) |
-| C# | [`product`](examples/csharp/Product.cs) | [`search`](examples/csharp/Search.cs) | [`suggest`](examples/csharp/Suggest.cs) |
-| Go | [`product`](examples/go/product.go) | [`search`](examples/go/search.go) | [`suggest`](examples/go/suggest.go) |
-| Java | [`product`](examples/java/ProductExample.java) | [`search`](examples/java/SearchExample.java) | [`suggest`](examples/java/SuggestExample.java) |
-| Ruby | [`product`](examples/ruby/product.rb) | [`search`](examples/ruby/search.rb) | [`suggest`](examples/ruby/suggest.rb) |
-| Node.js | [`product`](examples/nodejs/product.mjs) | [`search`](examples/nodejs/search.mjs) | [`suggest`](examples/nodejs/suggest.mjs) |
+| Language | Product | Reviews | Search | Seller | Suggest |
+|---|---|---|---|---|---|
+| cURL (Bash) | [`product`](examples/curl/product.sh) | [`reviews`](examples/curl/reviews.sh) | [`search`](examples/curl/search.sh) | [`seller`](examples/curl/seller.sh) | [`suggest`](examples/curl/suggest.sh) |
+| PHP | [`product`](examples/php/product.php) | [`reviews`](examples/php/reviews.php) | [`search`](examples/php/search.php) | [`seller`](examples/php/seller.php) | [`suggest`](examples/php/suggest.php) |
+| C# | [`product`](examples/csharp/Product.cs) | [`reviews`](examples/csharp/Reviews.cs) | [`search`](examples/csharp/Search.cs) | [`seller`](examples/csharp/Seller.cs) | [`suggest`](examples/csharp/Suggest.cs) |
+| Go | [`product`](examples/go/product.go) | [`reviews`](examples/go/reviews.go) | [`search`](examples/go/search.go) | [`seller`](examples/go/seller.go) | [`suggest`](examples/go/suggest.go) |
+| Java | [`product`](examples/java/ProductExample.java) | [`reviews`](examples/java/ReviewsExample.java) | [`search`](examples/java/SearchExample.java) | [`seller`](examples/java/SellerExample.java) | [`suggest`](examples/java/SuggestExample.java) |
+| Ruby | [`product`](examples/ruby/product.rb) | [`reviews`](examples/ruby/reviews.rb) | [`search`](examples/ruby/search.rb) | [`seller`](examples/ruby/seller.rb) | [`suggest`](examples/ruby/suggest.rb) |
+| Node.js | [`product`](examples/nodejs/product.mjs) | [`reviews`](examples/nodejs/reviews.mjs) | [`search`](examples/nodejs/search.mjs) | [`seller`](examples/nodejs/seller.mjs) | [`suggest`](examples/nodejs/suggest.mjs) |
 
 ## Practical use cases
 
@@ -765,11 +1160,19 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/walmart/product` **2**, `/v2/walmart/search` **2**, `/v2/walmart/suggest` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/walmart/product` **2**, `/v2/walmart/reviews` **2**, `/v2/walmart/search` **2**, `/v2/walmart/seller` **2**, `/v2/walmart/suggest` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Walmart API return?
 
-Each endpoint returns structured JSON: **Walmart Product** — `id`, `pac`, `upc`, `esrb`, `idml`, `idml.videos`; **Walmart Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].type`, `results[].brand`; **Walmart Suggest** — `results[]`, `results[].url`, `results[].type`, `results[].image_url`, `results[].analytics_fm`, `results[].display_name`.
+Each endpoint returns structured JSON: **Walmart Product** — `upc`, `brand`, `title`, `images`, `offers[]`, `offers[].price`; **Walmart Reviews** — `product`, `product.url`, `product.name`, `product.categories[]`, `ratings[]`, `ratings[].count`; **Walmart Search** — `query`, `results[]`, `results[].title`, `results[].rating`, `results[].reviews`, `results[].low_stock`; **Walmart Seller** — `seller`, `seller.link`, `seller.logo`, `seller.name`, `seller.email`, `seller.phone`.
+
+### How do I paginate Walmart results?
+
+Use the `page` parameter and keep requesting while the response indicates more results.
+
+### Can I get the raw HTML instead of JSON?
+
+Yes. Set `return_page_source=true` and the response becomes `{"result": "..."}` with the page source.
 
 ### Which languages are supported?
 
@@ -793,12 +1196,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
 - [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
 - [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
-- [Allegro Scraper API](https://github.com/piloterr/allegro-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support

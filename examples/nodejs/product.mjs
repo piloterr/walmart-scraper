@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096",
+  "query": "138762768",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/walmart/product?${params}`, {

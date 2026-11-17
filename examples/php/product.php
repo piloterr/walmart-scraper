@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.walmart.com/ip/Fresh-Rockit-Crisp-Sweet-Miniature-Apples-3lb-Tub/309762096',
+    'query' => '138762768',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/walmart/product?' . $params);

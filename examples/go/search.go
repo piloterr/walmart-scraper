@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.walmart.com/search?q=apples")
+	params.Set("query", "bread")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/walmart/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
