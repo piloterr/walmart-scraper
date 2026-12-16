@@ -18,11 +18,11 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 2 | Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary. |
-| [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 2 | Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. |
-| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 1 | Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. |
-| [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 2 | Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. |
-| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 2 | Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. |
+| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 200 | Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary. |
+| [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 200 | Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. |
+| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 100 | Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. |
+| [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 200 | Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. |
+| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 200 | Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. |
 
 ## Table of contents
 
@@ -58,7 +58,7 @@ pip install requests        # Python
 
 Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary.
 
-`GET | POST https://api.piloterr.com/v2/walmart/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/walmart/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -285,7 +285,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews.
 
-`GET | POST https://api.piloterr.com/v2/walmart/reviews` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/walmart/reviews` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -550,7 +550,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/walmart/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/walmart/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -781,7 +781,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products.
 
-`GET | POST https://api.piloterr.com/v2/walmart/seller` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/walmart/seller` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -1013,7 +1013,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization.
 
-`GET | POST https://api.piloterr.com/v2/walmart/suggest` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/walmart/suggest` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -1160,7 +1160,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/walmart/product` **2**, `/v2/walmart/reviews` **2**, `/v2/walmart/search` **1**, `/v2/walmart/seller` **2**, `/v2/walmart/suggest` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/walmart/product` **200**, `/v2/walmart/reviews` **200**, `/v2/walmart/search` **100**, `/v2/walmart/seller` **200**, `/v2/walmart/suggest` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Walmart API return?
 
