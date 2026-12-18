@@ -12,7 +12,7 @@ The **Piloterr Walmart Scraper API** lets you extract public data from Walmart a
 - **Walmart Reviews API** — Walmart reviews by item id or URL.
 - **Walmart Search API** — Search Walmart by keyword or search URL.
 - **Walmart Seller API** — Walmart seller by catalog id or URL.
-- **Walmart Suggest API** — Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization.
+- **Walmart Suggest API** — Walmart suggest API: get Walmart.com search autocomplete suggestions for a keyword, with labels and thumbnails, optionally localized by US ZIP code.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
@@ -22,7 +22,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 | [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 200 | Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. |
 | [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 100 | Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. |
 | [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 200 | Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. |
-| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 200 | Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization. |
+| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 200 | Walmart suggest API |
 
 ## Table of contents
 
@@ -1011,7 +1011,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Walmart Suggest API
 
-Get Walmart.com search autocomplete suggestions for a keyword via browser rendering, with optional US ZIP code localization.
+Walmart suggest API: get Walmart.com search autocomplete suggestions for a keyword, with labels and thumbnails, optionally localized by US ZIP code.
 
 `GET | POST https://api.piloterr.com/v2/walmart/suggest` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -1147,6 +1147,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Walmart plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
