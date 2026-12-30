@@ -1,28 +1,28 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Walmart Scraper API by Piloterr – scrape Walmart data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=walmart-scraper"><img src="images/banner.png" alt="Walmart Scraper API by Piloterr – scrape Walmart data as JSON" width="100%"></a>
 </p>
 
 # Walmart Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Walmart Scraper API** lets you extract public data from Walmart as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Walmart Product API** — Walmart product by URL or item id.
-- **Walmart Reviews API** — Walmart reviews by item id or URL.
-- **Walmart Search API** — Search Walmart by keyword or search URL.
-- **Walmart Seller API** — Walmart seller by catalog id or URL.
-- **Walmart Suggest API** — Walmart suggest API: get Walmart.com search autocomplete suggestions for a keyword, with labels and thumbnails, optionally localized by US ZIP code.
+- **Walmart Product API** — Get one Walmart.com product by item id or URL: price, stock, specifications, images, delivery options and review summary, for price and catalog monitoring.
+- **Walmart Reviews API** — Get Walmart.com customer reviews for one item: overall rating, stars breakdown, highlighted reviews, topic mentions and one page of review texts.
+- **Walmart Search API** — Search Walmart.com by keyword or search URL: product cards with price, unit price, rating, seller, shipping flags and pagination.
+- **Walmart Seller API** — Get a Walmart.com marketplace seller by id or URL: profile, rating, business contacts and a sortable, filterable page of the seller's products.
+- **Walmart Suggest API** — Get the search suggestions Walmart.com shows for a partial keyword, with labels, thumbnails and query strings, for US keyword research and search boxes.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 200 | Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary. |
-| [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 200 | Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews. |
-| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 100 | Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination. |
-| [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 200 | Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products. |
-| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 200 | Walmart suggest API |
+| [Walmart Product API](#walmart-product-api) | `/v2/walmart/product` | 200 | Get one Walmart.com product by item id or URL |
+| [Walmart Reviews API](#walmart-reviews-api) | `/v2/walmart/reviews` | 200 | Get Walmart.com customer reviews for one item |
+| [Walmart Search API](#walmart-search-api) | `/v2/walmart/search` | 100 | Search Walmart.com by keyword or search URL |
+| [Walmart Seller API](#walmart-seller-api) | `/v2/walmart/seller` | 200 | Get a Walmart.com marketplace seller by id or URL |
+| [Walmart Suggest API](#walmart-suggest-api) | `/v2/walmart/suggest` | 200 | Get the search suggestions Walmart.com shows for a partial keyword, with labels, thumbnails and query strings, for US keyword research and search boxes. |
 
 ## Table of contents
 
@@ -42,7 +42,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -56,7 +56,7 @@ pip install requests        # Python
 
 ## Walmart Product API
 
-Walmart product by URL or item id. Returns price, specifications, images, fulfillment options, seller offers, and a review summary.
+Get one Walmart.com product by item id or URL: price, stock, specifications, images, delivery options and review summary, for price and catalog monitoring.
 
 `GET | POST https://api.piloterr.com/v2/walmart/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -64,8 +64,8 @@ Walmart product by URL or item id. Returns price, specifications, images, fulfil
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Walmart product URL or numeric item id. |
-| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed product. |
+| `query` | string | ✅ | Walmart.com numeric item id, or the product URL ending with that id. |
+| `return_page_source` | boolean | — | When true, return the page HTML in a result field instead of the parsed product. Accepts true or false. |
 
 ### Python example
 
@@ -255,35 +255,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `upc` | string |  |
-| `brand` | string |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `offers[]` | object[] |  |
+| `upc` | string | Universal Product Code. |
+| `brand` | string | Brand name, absent when the page gives none. |
+| `title` | string | Product name. |
+| `images` | string[] | Product image URLs. |
+| `offers[]` | object[] | Offers with seller id, catalog seller id, seller display name and price. |
 | `offers[].price` | number |  |
 | `offers[].seller_id` | string |  |
 | `offers[].catalog_seller_id` | integer |  |
 | `offers[].seller_display_name` | string |  |
-| `rating` | number |  |
-| `reviews` | integer |  |
-| `in_stock` | boolean |  |
-| `location` | object |  |
+| `rating` | number | Average rating out of 5, rounded to two decimals. |
+| `reviews` | integer | Number of ratings. |
+| `in_stock` | boolean | True when the availability status is IN_STOCK. |
+| `location` | object | postal_code, province_code, city and store_id used for price and stock. |
 | `location.city` | string |  |
 | `location.store_id` | string |  |
 | `location.postal_code` | string |  |
 | `location.province_code` | string |  |
-| `offer_id` | string |  |
-| `price_map` | object |  |
+| `offer_id` | string | Id of the main offer. |
+| `price_map` | object | price, unit_price, currency and was_price when a previous price is shown. |
 | `price_map.price` | number |  |
 | `price_map.currency` | string |  |
 | `price_map.unit_price` | number |  |
-| `seller_id` | string |  |
-| `categories[]` | object[] |  |
+| `seller_id` | string | Id of the main offer seller. |
+| `categories[]` | object[] | Category path from the top, each with name and url. |
 | `categories[].url` | string |  |
 
 ## Walmart Reviews API
 
-Walmart reviews by item id or URL. Returns the star breakdown, highlighted reviews, mentions, and one page of customer reviews.
+Get Walmart.com customer reviews for one item: overall rating, stars breakdown, highlighted reviews, topic mentions and one page of review texts.
 
 `GET | POST https://api.piloterr.com/v2/walmart/reviews` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -291,10 +291,10 @@ Walmart reviews by item id or URL. Returns the star breakdown, highlighted revie
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Item id, product URL, or reviews URL. |
-| `page` | number | — | Page number, starting at 1. |
-| `sort` | string | — | Review sort. |
-| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed reviews. |
+| `query` | string | ✅ | Walmart.com numeric item id, product URL or reviews URL. |
+| `page` | number | — | Page number, starting at 1. Defaults to 1. |
+| `sort` | string | — | Order of the reviews: relevancy (default), helpful, submission-desc, submission-asc, rating-desc or rating-asc. |
+| `return_page_source` | boolean | — | When true, return the page HTML in a result field instead of the parsed reviews. Accepts true or false. |
 
 ### Python example
 
@@ -520,14 +520,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `product` | object |  |
+| `product` | object | Reviewed item: url, name and categories with name and url. |
 | `product.url` | string |  |
 | `product.name` | string |  |
 | `product.categories[]` | object[] |  |
-| `ratings[]` | object[] |  |
+| `ratings[]` | object[] | One row per star value from 1 to 5, with stars and count. |
 | `ratings[].count` | integer |  |
 | `ratings[].stars` | integer |  |
-| `reviews[]` | object[] |  |
+| `reviews[]` | object[] | Reviews of the page: position, title when given, text, rating, seller_name, customer_type, user_nickname, positive_feedback, negative_feedback and review_submis |
 | `reviews[].text` | string |  |
 | `reviews[].rating` | integer |  |
 | `reviews[].position` | integer |  |
@@ -537,18 +537,18 @@ Example response from the API reference, abridged — real values depend on the 
 | `reviews[].negative_feedback` | integer |  |
 | `reviews[].positive_feedback` | integer |  |
 | `reviews[].review_submission_time` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_pages, total_results (reviews with text) and next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
 | `pagination.total_results` | integer |  |
-| `total_count` | integer |  |
-| `top_mentions[]` | object[] |  |
+| `total_count` | integer | Number of ratings, with or without text. |
+| `top_mentions[]` | object[] | Topics mentioned in reviews, each with name and count. |
 
 ## Walmart Search API
 
-Search Walmart by keyword or search URL. Returns product cards with offer price, unit price, rating, seller, shipping flags, and pagination.
+Search Walmart.com by keyword or search URL: product cards with price, unit price, rating, seller, shipping flags and pagination.
 
 `GET | POST https://api.piloterr.com/v2/walmart/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -556,9 +556,9 @@ Search Walmart by keyword or search URL. Returns product cards with offer price,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Walmart search URL. |
-| `page` | number | — | Page number, starting at 1. |
-| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed cards. |
+| `query` | string | ✅ | Keyword, or a Walmart.com search URL whose filters are kept. |
+| `page` | number | — | Page number, starting at 1. Replaces the page of a search URL. |
+| `return_page_source` | boolean | — | When true, return the page HTML in a result field instead of the parsed cards. Accepts true or false. |
 
 ### Python example
 
@@ -751,8 +751,8 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `query` | string |  |
-| `results[]` | object[] |  |
+| `query` | string | Search title from the page, or the keyword sent. |
+| `results[]` | object[] | Product cards: ids, title, thumbnail, rating, reviews, seller, primary_offer with current and previous price, price_per_unit, stock and shipping flags, sponsore |
 | `results[].title` | string |  |
 | `results[].rating` | number |  |
 | `results[].reviews` | integer |  |
@@ -779,7 +779,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Walmart Seller API
 
-Walmart seller by catalog id or URL. Returns the seller profile and one page of that seller's products.
+Get a Walmart.com marketplace seller by id or URL: profile, rating, business contacts and a sortable, filterable page of the seller's products.
 
 `GET | POST https://api.piloterr.com/v2/walmart/seller` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -787,11 +787,11 @@ Walmart seller by catalog id or URL. Returns the seller profile and one page of 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Catalog seller id or seller URL. |
-| `page` | number | — | Page number, starting at 1. |
-| `sort` | string | — | Product sort. |
-| `facet` | string | — | Attribute filter. Separate pairs with \|\|. |
-| `return_page_source` | boolean | — | When true, return {"result": html} instead of the parsed seller. |
+| `query` | string | ✅ | Walmart.com catalog seller id, or the seller page URL. |
+| `page` | number | — | Page of products, starting at 1. Defaults to 1. |
+| `sort` | string | — | Order of the products: best_match (default), price_low, price_high, best_seller, rating_high or new. |
+| `facet` | string | — | Attribute filter written name:value. Separate several filters with two vertical bars. |
+| `return_page_source` | boolean | — | When true, return the page HTML in a result field instead of the parsed seller. Accepts true or false. |
 
 ### Python example
 
@@ -983,7 +983,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `seller` | object |  |
+| `seller` | object | Seller profile: seller_id, catalog_seller_id, name, status, seller_type, rating, reviews, reviews_with_text, pro_seller, description, address, phone, email, log |
 | `seller.link` | string |  |
 | `seller.logo` | string |  |
 | `seller.name` | string |  |
@@ -1000,7 +1000,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `seller.seller_type` | string |  |
 | `seller.catalog_seller_id` | integer |  |
 | `seller.reviews_with_text` | integer |  |
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards of the seller: ids, title, thumbnail, rating, reviews, primary_offer with current and previous price, stock and shipping flags and product_page_ur |
 | `results[].title` | string |  |
 | `results[].rating` | number |  |
 | `results[].reviews` | integer |  |
@@ -1011,7 +1011,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Walmart Suggest API
 
-Walmart suggest API: get Walmart.com search autocomplete suggestions for a keyword, with labels and thumbnails, optionally localized by US ZIP code.
+Get the search suggestions Walmart.com shows for a partial keyword, with labels, thumbnails and query strings, for US keyword research and search boxes.
 
 `GET | POST https://api.piloterr.com/v2/walmart/suggest` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -1019,8 +1019,8 @@ Walmart suggest API: get Walmart.com search autocomplete suggestions for a keywo
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword for Walmart autocomplete suggestions. |
-| `zipcode` | string | — | Optional US ZIP code to localize Walmart store and inventory context for suggestions. |
+| `query` | string | ✅ | Full or partial search keyword to get suggestions for. Plain text. |
+| `zipcode` | string | — | US ZIP code of five digits, sent to Walmart with the request. Defaults to 95829. |
 
 ### Python example
 
@@ -1111,7 +1111,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Suggestions in Walmart order. Each has type (such as QUERY), display_name (the label shown), image_url (thumbnail), url (query string fragment) and sometimes an |
 | `results[].url` | string |  |
 | `results[].type` | string |  |
 | `results[].image_url` | string |  |
@@ -1145,7 +1145,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Walmart plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Walmart plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -1161,7 +1161,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/walmart/product` **200**, `/v2/walmart/reviews` **200**, `/v2/walmart/search` **100**, `/v2/walmart/seller` **200**, `/v2/walmart/suggest` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/walmart/product` **200**, `/v2/walmart/reviews` **200**, `/v2/walmart/search` **100**, `/v2/walmart/seller` **200**, `/v2/walmart/suggest` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper) for plans.
 
 ### What data does the Walmart API return?
 
@@ -1208,20 +1208,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=walmart-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=walmart-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=walmart-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Walmart is a trademark of its respective owner. This repository is not affiliated with or endorsed by Walmart. Examples are released under the MIT license.</sub>
